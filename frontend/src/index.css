@@ -1,0 +1,503 @@
+@import "tailwindcss";
+@import "./styles/pastel-theme.css";
+
+/* Apply pastel theme to entire application */
+body {
+  background: var(--bg-main);
+  background-attachment: fixed;
+  background-size: cover;
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Ensure full coverage for all elements */
+html, body, #root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Pastel theme backgrounds for different elements */
+.pastel-bg-main {
+  background: var(--bg-main) !important;
+}
+
+.pastel-bg-subtle {
+  background: var(--bg-sidebar) !important;
+}
+
+.pastel-bg-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color);
+}
+
+/* Animated pastel background effects */
+@keyframes pastelWave {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.pastel-bg-animated {
+  background: linear-gradient(270deg, #0b1220, #16223a, #1da1f2, #0b1220);
+  background-size: 600% 600%;
+  animation: pastelWave 15s ease infinite;
+}
+
+@keyframes pastelPulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+.pastel-bg-pulse {
+  animation: pastelPulse 4s ease-in-out infinite;
+}
+
+/* Pastel theme overlay effects */
+.pastel-overlay {
+  position: relative;
+}
+
+.pastel-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(11, 18, 32, 0.1) 0%, rgba(22, 34, 58, 0.05) 50%, rgba(29, 161, 242, 0.1) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pastel-overlay > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Override Tailwind colors with pastel theme */
+.bg-slate-900 {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color);
+}
+
+.bg-slate-800 {
+  background: var(--bg-sidebar) !important;
+  border: 1px solid var(--border-color);
+}
+
+.bg-slate-700 {
+  background: var(--bg-hover) !important;
+  border: 1px solid var(--border-color);
+}
+
+.bg-emerald-500 {
+  background: var(--accent) !important;
+}
+
+.bg-emerald-600 {
+  background: var(--primary) !important;
+}
+
+.text-white {
+  color: var(--text-main) !important;
+}
+
+.text-slate-100 {
+  color: var(--text-main) !important;
+}
+
+.text-slate-300 {
+  color: var(--text-secondary) !important;
+}
+
+.text-slate-400 {
+  color: var(--text-muted) !important;
+}
+
+.text-emerald-400 {
+  color: var(--accent) !important;
+}
+
+.border-slate-700 {
+  border-color: var(--border-color) !important;
+}
+
+.border-slate-600 {
+  border-color: var(--border-color) !important;
+}
+
+/* Pastel button styles */
+button {
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* Pastel card styles */
+.rounded-3xl {
+  border-radius: 24px !important;
+}
+
+.rounded-2xl {
+  border-radius: 20px !important;
+}
+
+.rounded-xl {
+  border-radius: 16px !important;
+}
+
+/* Pastel shadow styles */
+.shadow-2xl {
+  box-shadow: var(--shadow-large) !important;
+}
+
+.shadow-xl {
+  box-shadow: var(--shadow-medium) !important;
+}
+
+/* Pastel input styles */
+input[type="text"], 
+input[type="email"], 
+input[type="password"], 
+input[type="tel"],
+textarea {
+  background: var(--bg-card) !important;
+  border: 2px solid var(--border-color) !important;
+  color: var(--text-main) !important;
+  border-radius: 12px !important;
+  transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(29, 161, 242, 0.2) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* Pastel select styles */
+select {
+  background: var(--bg-card) !important;
+  border: 2px solid var(--border-color) !important;
+  color: var(--text-main) !important;
+  border-radius: 12px !important;
+}
+
+/* Pastel badge/status styles */
+.bg-yellow-500\/20 {
+  background-color: rgba(250, 204, 21, 0.2) !important;
+  color: var(--warning) !important;
+  border-color: var(--warning) !important;
+}
+
+.bg-emerald-500\/20 {
+  background-color: rgba(34, 197, 94, 0.2) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+.bg-red-500\/20 {
+  background-color: rgba(239, 68, 68, 0.2) !important;
+  color: #ef4444 !important;
+  border-color: #ef4444 !important;
+}
+
+.bg-blue-500\/20 {
+  background-color: rgba(29, 161, 242, 0.2) !important;
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.text-yellow-400 {
+  color: var(--warning) !important;
+}
+
+.text-emerald-400 {
+  color: var(--accent) !important;
+}
+
+.text-red-400 {
+  color: #ef4444 !important;
+}
+
+.text-blue-400 {
+  color: var(--primary) !important;
+}
+
+/* Pastel tab styles */
+.tab-active {
+  background: var(--gradient-primary) !important;
+  color: var(--text-main) !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+}
+
+.tab-inactive {
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  border-radius: 12px !important;
+  font-weight: 500 !important;
+}
+
+.tab-inactive:hover {
+  background: var(--bg-hover) !important;
+}
+
+/* Pastel loading animation */
+.loading-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(29, 161, 242, 0.3), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Pastel scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-sidebar);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Pastel focus states */
+.focus\:ring-emerald-500\/50:focus {
+  --tw-ring-color: var(--primary) !important;
+}
+
+/* Pastel hover states */
+.hover\:bg-slate-700:hover {
+  background: var(--bg-hover) !important;
+}
+
+.hover\:bg-emerald-600:hover {
+  background: var(--primary-dark) !important;
+}
+
+/* Pastel disabled states */
+.disabled\:opacity-50:disabled {
+  opacity: 0.5 !important;
+  background: var(--bg-sidebar) !important;
+  color: var(--text-muted) !important;
+}
+
+/* Pastel animation classes */
+.animate-pulse {
+  animation: pastel-pulse 2s infinite;
+}
+
+@keyframes pastel-pulse {
+  0%, 100% {
+    background-color: var(--primary);
+  }
+  50% {
+    background-color: var(--accent);
+  }
+}
+
+.animate-bounce {
+  animation: pastel-bounce 1s infinite;
+}
+
+@keyframes pastel-bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -30px, 0);
+  }
+  70% {
+    transform: translate3d(0, -15px, 0);
+  }
+  90% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+/* Custom pastel theme classes */
+.pastel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow-medium);
+  transition: all 0.3s ease;
+}
+
+.pastel-card:hover {
+  background: var(--bg-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-large);
+}
+
+.pastel-button-primary {
+  background: var(--gradient-primary);
+  color: var(--text-main);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.pastel-button-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.pastel-button-secondary {
+  background: var(--gradient-secondary);
+  color: var(--text-main);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.pastel-button-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.pastel-input {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: var(--text-main);
+  transition: all 0.3s ease;
+}
+
+.pastel-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(29, 161, 242, 0.2);
+}
+
+.pastel-input::placeholder {
+  color: var(--text-muted);
+}
+
+.pastel-heading {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.pastel-subheading {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.pastel-body {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.pastel-text-accent {
+  color: var(--primary);
+}
+
+.pastel-error-message {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border: 1px solid #ef4444;
+  border-radius: 12px;
+  padding: 16px;
+  font-weight: 500;
+}
+
+.pastel-success-message {
+  background: rgba(34, 197, 94, 0.2);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 16px;
+  font-weight: 500;
+}
+
+/* Color definitions for pastel theme */
+:root {
+  /* Backgrounds */
+  --bg-main: #0b1220;
+  --bg-sidebar: #0a0f1c;
+  --bg-card: #121a2b;
+  --bg-hover: #16223a;
+
+  /* Primary Colors */
+  --primary: #1da1f2;
+  --primary-dark: #0d8ddb;
+  --accent: #22c55e;
+  --warning: #facc15;
+
+  /* Text Colors */
+  --text-main: #ffffff;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Borders */
+  --border-color: #1e293b;
+
+  /* Shadow */
+  --shadow: rgba(0, 0, 0, 0.4);
+  
+  /* Additional theme variables */
+  --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-medium: 0 8px 12px rgba(0, 0, 0, 0.4);
+  --shadow-large: 0 16px 24px rgba(0, 0, 0, 0.5);
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #1da1f2 0%, #0d8ddb 100%);
+  --gradient-secondary: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  --gradient-accent: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+  --gradient-background: linear-gradient(135deg, #0b1220 0%, #0a0f1c 100%);
+  
+  /* Pastel color variations */
+  --sky-blue: #1da1f2;
+  --mint: #22c55e;
+  --rose: #ef4444;
+  --coral: #f59e0b;
+  --navy: #0b1220;
+  --stone: #64748b;
+  --cloud: #94a3b8;
+}
